@@ -1,0 +1,27 @@
+{
+  "production": "passed",
+  "assets": [
+    [
+      200,
+      "/assets/water-hand-worker-X7yTvTra.js"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.js"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.wasm"
+    ],
+    [
+      200,
+      "/mediapipe/hand_landmarker.task"
+    ]
+  ],
+  "javascript": [
+    "/assets/index-BVYrFezq.js",
+    "/assets/water-DzEb4y6M.js",
+    "/assets/water-hand-worker-X7yTvTra.js"
+  ],
+  "errors": []
+}

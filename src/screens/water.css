@@ -1,0 +1,95 @@
+body[data-screen="water"] { background: #0b252b; color: #f0f8f5; color-scheme: dark; }
+.water-page { position: relative; min-height: 760px; height: var(--viewport-height, 100vh); overflow: hidden; background: #0b252b; font-weight: 400; }
+#water-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.water-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.water-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#051e27ab, transparent 42%, transparent 55%, #051c25c9); }
+.water-markers { position: absolute; inset: 0; pointer-events: none; }
+.water-fingertip { position: absolute; width: 13px; height: 13px; border: 1px solid #e0ffedcf; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 14px #c4ffee52, inset 0 0 7px #e1fff633; }
+.water-fingertip::after { content: ''; position: absolute; width: 3px; height: 3px; inset: 4px; background: #e8fff3; border-radius: 50%; }
+.water-header { position: absolute; top: 110px; inset-inline: 5%; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; pointer-events: none; }
+.water-eyebrow { margin: 0 0 19px; color: #c7e4dfb3; font-size: 8px; letter-spacing: 1.8px; }
+.water-eyebrow span { margin-left: 18px; color: #d5f7ed; }
+.water-live { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 13px; border: 1px solid #d2f3e52b; border-radius: 24px; background: #09273161; font-size: 8px; letter-spacing: 1.3px; color: #c0d7d0; }
+#water-live-dot { width: 5px; height: 5px; border-radius: 50%; background: #809894; }
+[data-state="running"] #water-live-dot { background: #c6f6c6; box-shadow: 0 0 10px #c6f6c6a1; }
+.water-welcome { position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); width: min(440px, 90%); text-align: center; }
+.water-welcome[hidden], .water-markers[hidden] { display: none; }
+.water-emblem { position: relative; width: 108px; height: 108px; margin: 0 auto 32px; border: 1px solid #d4f6e632; border-radius: 50%; display: grid; place-items: center; color: #c9efdd; }
+.water-emblem svg { width: 40px; }
+.water-emblem i { position: absolute; inset: -12px; border: 1px solid #d4f6e615; border-radius: 50%; }
+.water-emblem i:last-child { inset: -24px; border-color: #d4f6e60a; }
+.water-small-label { margin: 0 0 17px; color: #b2d0c8; font-size: 7px; letter-spacing: 2.1px; }
+.water-welcome h2 { margin: 0; font-weight: 400; font-size: 24px; letter-spacing: -1px; }
+.water-welcome > p:not([class]) { color: #c7ded6; font-size: 12px; line-height: 1.9; margin: 15px 0 25px; }
+.water-page button { font: inherit; cursor: pointer; }
+.water-primary { border: 1px solid #d4ede0; border-radius: 30px; padding: 15px 22px; color: #1a3c37; background: #d5eade; font-size: 12px !important; display: inline-flex; align-items: center; gap: 34px; }
+.water-primary > span { font-size: 17px; }
+.water-primary:hover { background: #e9f8ed; }
+.water-page button:disabled { cursor: default; opacity: .6; }
+.water-local-note { color: #bad3ca; font-size: 9px; margin-top: 17px; }
+.water-bottom { position: absolute; bottom: 0; inset-inline: 5%; }
+.water-readout { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 0 3px 18px; }
+#water-status { font-size: 11px; line-height: 1.8; margin: 0; max-width: 650px; color: #e0efe9; text-shadow: 0 1px 5px #062124; }
+[data-state="error"] #water-status { color: #ffe0bc; }
+#water-count { display: flex; align-items: center; gap: 7px; font-size: 8px; letter-spacing: 1px; white-space: nowrap; color: #b2ccc2; }
+#water-count b { font-size: 18px; color: #e5f6ee; font-weight: 400; font-variant-numeric: tabular-nums; }
+#water-count i { width: 1px; height: 12px; margin-inline: 9px; background: #cfede23b; }
+.water-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 19px 25px; border: 1px solid #d1ede333; border-radius: 13px; background: #0a2a31c9; backdrop-filter: blur(24px); box-shadow: 0 10px 35px #04131819; }
+.water-toolbar-brand { display: flex; align-items: center; gap: 10px; color: #d2e9dd; font-size: 8px; letter-spacing: 1.6px; white-space: nowrap; }
+.water-toolbar-brand svg { width: 29px; height: 29px; }
+.water-intensity { display: flex; align-items: center; gap: 15px; font-size: 10px; color: #d5e6df; }
+.water-intensity > span { white-space: nowrap; }
+#water-strength { width: clamp(75px, 11vw, 170px); height: 24px; accent-color: #c5e5cf; cursor: pointer; }
+#water-strength-value { min-width: 28px; font-size: 10px; color: #c2d7ca; font-variant-numeric: tabular-nums; }
+.water-marker-toggle { position: relative; display: flex; align-items: center; gap: 9px; font-size: 10px; color: #d5e6df; white-space: nowrap; cursor: pointer; min-height: 38px; }
+.water-marker-toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.water-check { width: 24px; height: 14px; background: #3b5555; border-radius: 10px; position: relative; pointer-events: none; }
+.water-check::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #aac5b7; top: 3px; left: 3px; transition: transform .15s; }
+.water-marker-toggle input:checked + .water-check { background: #a9cbb5; }
+.water-marker-toggle input:checked + .water-check::after { transform: translateX(10px); background: #21493e; }
+.water-clear { border: none; background: transparent; color: #d5e6df; white-space: nowrap; font-size: 10px !important; min-height: 38px; }
+.water-clear > span { font-size: 17px; margin-right: 6px; vertical-align: -1px; }
+.water-camera { border: 1px solid #c6e7d64d; border-radius: 25px; background: #d1eadc; color: #214438; padding: 12px 19px; font-size: 10px !important; white-space: nowrap; min-height: 40px; }
+[data-state="running"] .water-camera { color: #d7eee1; background: #b7e3ce13; }
+.water-footer { display: flex; justify-content: space-between; gap: 20px; padding: 21px 1px 24px; color: #c2dad08f; font-size: 9px; }
+.water-footer > span:last-child { font-size: 7px; letter-spacing: 1.7px; }
+.water-page button:focus-visible, .water-page input:focus-visible { outline: 2px solid #e0f9c8; outline-offset: 5px; }
+.water-marker-toggle:has(input:focus-visible) { outline: 2px solid #e0f9c8; outline-offset: 4px; border-radius: 3px; }
+body[data-screen="water"] .screen-nav { background: #10333bde; border-color: #d8f6e52b; }
+body[data-screen="water"] .screen-nav a { color: #b6d0c6; }
+body[data-screen="water"] .screen-nav a:hover { background: #c6e6d512; }
+body[data-screen="water"] .screen-nav a[aria-current="page"] { background: #c6e6d51f; color: #e4f5e9; }
+body[data-screen="water"] .nav-divider { background: #d8f6e52b; }
+@media (max-width: 1050px) {
+  .water-toolbar { gap: 16px; padding-inline: 19px; }
+  .water-toolbar-brand span { display: none; }
+  .water-footer > span:last-child { letter-spacing: 1px; }
+}
+@media (max-width: 700px) {
+  .water-page { min-height: 780px; }
+  .water-header { top: 90px; inset-inline: 6%; gap: 10px; }
+  .water-eyebrow { font-size: 6px; letter-spacing: 1px; margin-bottom: 14px; }
+  .water-eyebrow span { margin-left: 8px; }
+  .water-live { font-size: 6px; gap: 6px; padding: 8px 9px; letter-spacing: .7px; }
+  .water-welcome { top: 45%; }
+  .water-emblem { width: 76px; height: 76px; margin-bottom: 27px; }
+  .water-emblem svg { width: 32px; }
+  .water-welcome h2 { font-size: 21px; }
+  .water-welcome > p:not([class]) { font-size: 11px; margin-bottom: 20px; }
+  .water-small-label { font-size: 6px; }
+  .water-bottom { inset-inline: 5%; }
+  .water-readout { flex-direction: column-reverse; align-items: flex-start; gap: 11px; padding-bottom: 14px; }
+  #water-status { font-size: 10px; }
+  #water-count { font-size: 7px; }
+  #water-count b { font-size: 16px; }
+  .water-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; padding: 13px 16px; }
+  .water-toolbar-brand { display: none; }
+  .water-intensity { gap: 9px; }
+  #water-strength { width: 85px; flex: 1; }
+  .water-marker-toggle { justify-content: flex-end; }
+  .water-clear { text-align: left; padding: 0; }
+  .water-camera { padding: 10px 15px; }
+  .water-footer { padding: 15px 0 max(17px, env(safe-area-inset-bottom)); font-size: 8px; }
+  .water-footer > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .water-check::after { transition: none; } }

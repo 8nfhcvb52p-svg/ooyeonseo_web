@@ -1,0 +1,92 @@
+body[data-screen="snow"] { background: #536d7e; color: #f7fbff; color-scheme: light; }
+.snow-page { position: relative; height: var(--viewport-height, 100vh); min-height: 820px; overflow: hidden; background: #536d7e; }
+#snow-camera, #snow-weather { position: absolute; display: block; inset: 0; width: 100%; height: 100%; }
+#snow-weather { touch-action: none; }
+.snow-video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.snow-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#172e4436, transparent 40%, transparent 65%, #122c48a6); }
+.snow-header { position: absolute; top: 98px; inset-inline: 5%; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; pointer-events: none; }
+.snow-header p { margin: 0 0 12px; font-size: 7px; letter-spacing: 1.8px; color: #e9f2f7d9; }
+.snow-header p span { margin-left: 20px; }
+.snow-header h1 { margin: 0; font: italic 56px/1 Georgia, serif; letter-spacing: -2px; text-shadow: 0 2px 30px #5c8ba132; }
+.snow-header h1 > span { display: inline-block; margin-left: 12px; font-size: 28px; font-style: normal; vertical-align: 8px; color: #e6f4ff; }
+.snow-header small { display: block; margin-top: 10px; font-size: 10px; color: #e3edf4; letter-spacing: .2px; }
+.snow-camera-state { display: flex; gap: 8px; align-items: center; padding: 10px 13px; margin-top: 5px; border: 1px solid #f2f8ff4d; border-radius: 25px; font-size: 7px; letter-spacing: 1.2px; background: #20405b24; }
+.snow-camera-state i, .snow-tracking i { width: 5px; height: 5px; background: #c6d8e4; border-radius: 50%; display: inline-block; }
+[data-state="running"] .snow-camera-state i, [data-body="true"] #snow-body-status i { background: #dcffe0; box-shadow: 0 0 9px #dcffe088; }
+.snow-welcome { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(440px, 90%); text-align: center; }
+.snow-welcome[hidden] { display: none; }
+.snow-welcome-star { font-size: 42px; color: #effaff; display: block; margin-bottom: 22px; line-height: 1; }
+.snow-eyebrow { margin: 0 0 16px; font-size: 7px; letter-spacing: 2px; color: #dcecf6; }
+.snow-welcome h2 { margin: 0; font-size: 25px; font-weight: 400; letter-spacing: -1px; }
+.snow-welcome > p:not([class]) { margin: 15px 0 24px; font-size: 12px; line-height: 1.9; color: #edf5fa; }
+.snow-page button { font: inherit; cursor: pointer; }
+.snow-start { display: inline-flex; gap: 34px; align-items: center; padding: 15px 22px; border: 1px solid #fff; border-radius: 30px; background: #f0f7fb; color: #38566c; font-size: 11px !important; box-shadow: 0 6px 25px #173c5419; }
+.snow-start > span { font-size: 17px; }
+.snow-welcome > small { display: block; font-size: 8px; margin-top: 17px; color: #deedf6; }
+.snow-page button:disabled { opacity: .6; cursor: default; }
+.snow-bottom { position: absolute; inset-inline: 5%; bottom: 0; }
+.snow-instructions { display: flex; justify-content: center; align-items: center; gap: 24px; margin-bottom: 22px; font-size: 9px; color: #e2eff8; }
+.snow-instructions span { white-space: nowrap; }
+.snow-instructions b { font: 8px Georgia, serif; color: #b8d4e8; margin-right: 9px; }
+.snow-instructions > i { width: 2px; height: 2px; background: #d4e7f09e; border-radius: 50%; }
+.snow-readout { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 16px; }
+#snow-status { margin: 0; font-size: 10px; line-height: 1.8; max-width: 650px; color: #f0f7fc; text-shadow: 0 1px 6px #26415f66; }
+[data-state="error"] #snow-status { color: #ffe6c4; }
+.snow-tracking { display: flex; gap: 17px; font-size: 8px; color: #e3eef4; white-space: nowrap; }
+#snow-body-status { display: flex; align-items: center; gap: 7px; }
+.snow-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 17px 24px; border: 1px solid #f2f8ff50; border-radius: 13px; background: #eef6fc18; backdrop-filter: blur(20px); }
+.snow-counters { display: flex; gap: 24px; align-items: center; }
+.snow-counters > span { display: flex; align-items: center; gap: 8px; font-size: 6px; letter-spacing: 1.1px; color: #d8e9f3; white-space: nowrap; }
+.snow-counters b { font-weight: 400; font-size: 20px; font-variant-numeric: tabular-nums; color: #f9fdff; min-width: 23px; }
+.snow-marker-label { display: flex; align-items: center; gap: 8px; font-size: 10px; white-space: nowrap; min-height: 40px; cursor: pointer; }
+.snow-marker-label input { accent-color: #aecddd; width: 15px; height: 15px; }
+.snow-toolbar button { min-height: 40px; border: none; background: none; color: #eff7fc; font-size: 10px; white-space: nowrap; padding: 0; }
+.snow-toolbar button > span { font-size: 17px; margin-left: 8px; vertical-align: -1px; }
+.snow-toolbar .snow-toggle { background: #edf6fb; border: 1px solid #f9fdff; border-radius: 25px; color: #36556a; padding: 10px 18px; }
+[data-state="running"] .snow-toolbar .snow-toggle { background: #f4f9ff0b; color: #f1f8fc; border-color: #f4f9ff6b; }
+.snow-footer { display: flex; justify-content: space-between; gap: 20px; padding: 19px 0 23px; font-size: 8px; color: #d3e7f2b3; }
+.snow-footer > span:last-child { font-size: 7px; letter-spacing: 1.8px; }
+.snow-page button:focus-visible, .snow-page input:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+body[data-screen="snow"] .screen-nav { background: #e9f4fbe8; border-color: #ffffffa6; }
+body[data-screen="snow"] .screen-nav a { color: #6c8498; }
+body[data-screen="snow"] .screen-nav a[aria-current="page"] { color: #2c516b; background: #c8deec; }
+body[data-screen="snow"] .screen-nav a:hover { background: #d5e6f1; }
+@media (max-width: 1050px) {
+  .snow-tracking { gap: 11px; font-size: 7px; }
+  .snow-toolbar { gap: 18px; padding-inline: 19px; }
+  .snow-counters { gap: 14px; }
+  .snow-counters > span { font-size: 5px; letter-spacing: .6px; }
+  .snow-instructions { gap: 18px; }
+}
+@media (max-width: 700px) {
+  .snow-page { min-height: 880px; }
+  .snow-header { top: 87px; inset-inline: 6%; }
+  .snow-header p { font-size: 6px; letter-spacing: 1px; margin-bottom: 10px; }
+  .snow-header p span { margin-left: 9px; }
+  .snow-header h1 { font-size: 45px; }
+  .snow-header h1 > span { font-size: 23px; vertical-align: 6px; }
+  .snow-header small { font-size: 9px; margin-top: 8px; }
+  .snow-camera-state { font-size: 6px; letter-spacing: .7px; gap: 6px; padding: 8px 9px; }
+  .snow-welcome { top: 51%; }
+  .snow-welcome-star { font-size: 32px; margin-bottom: 19px; }
+  .snow-eyebrow { font-size: 6px; letter-spacing: 1.6px; margin-bottom: 13px; }
+  .snow-welcome h2 { font-size: 22px; }
+  .snow-welcome > p:not([class]) { font-size: 11px; margin: 12px 0 20px; }
+  .snow-bottom { inset-inline: 5%; }
+  .snow-instructions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; margin-bottom: 16px; padding: 0 2px; font-size: 8px; }
+  .snow-instructions > i { display: none; }
+  .snow-instructions b { font-size: 7px; margin-right: 7px; }
+  .snow-readout { flex-direction: column-reverse; gap: 10px; align-items: flex-start; padding-bottom: 13px; }
+  #snow-status { font-size: 9px; }
+  .snow-tracking { font-size: 7px; gap: 17px; }
+  .snow-toolbar { display: grid; grid-template-columns: 1fr auto; gap: 5px 15px; padding: 11px 15px; }
+  .snow-counters { gap: 17px; }
+  .snow-counters b { font-size: 17px; min-width: 12px; }
+  .snow-counters > span { font-size: 5px; gap: 5px; letter-spacing: .4px; }
+  .snow-marker-label { font-size: 9px; justify-content: flex-end; }
+  #snow-clear-fog { text-align: left; }
+  #snow-reset { text-align: right; }
+  .snow-toolbar .snow-toggle { grid-column: 1 / -1; margin-top: 4px; min-height: 38px; }
+  .snow-footer { padding: 14px 0 max(17px, env(safe-area-inset-bottom)); font-size: 7px; }
+  .snow-footer > span:last-child { font-size: 5px; letter-spacing: 1px; }
+}

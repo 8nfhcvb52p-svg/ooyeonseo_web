@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node"], "strict": true },
+  "include": ["server", "vite.config.ts", "src/playground-shared.ts"]
+}

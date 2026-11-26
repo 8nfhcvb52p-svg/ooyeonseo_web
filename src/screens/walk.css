@@ -1,0 +1,50 @@
+:root { color: #3c493e; background: #fff; color-scheme: light; }
+body { overflow: hidden; }
+.walk-playground { position: relative; width: 100%; height: var(--viewport-height, 100vh); min-height: 360px; overflow: hidden; background: #fff; touch-action: none; outline: none; }
+.walk-playground:focus-visible { outline: 1px dashed #afbd9e; outline-offset: -8px; }
+.walk-header { position: absolute; z-index: 1; top: max(89px, calc(env(safe-area-inset-top) + 75px)); inset-inline: 5%; display: flex; justify-content: space-between; align-items: center; color: #9ba28e; font-size: 9px; letter-spacing: .6px; pointer-events: none; }
+.walk-header > span:first-child { color: #65745b; font-weight: 600; font-size: 9px; letter-spacing: 1.7px; }
+.walk-header > span:first-child > span { margin-left: 17px; font-size: 7px; color: #a0a88f; font-weight: 400; }
+.walk-title { position: absolute; z-index: 1; top: 19%; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; pointer-events: none; }
+.walk-title > p:first-child { margin: 0 0 15px; font-size: 8px; letter-spacing: 2.7px; color: #9fa88e; }
+.walk-title h1 { margin: 0; font-size: clamp(28px, 3.4vw, 39px); font-weight: 500; letter-spacing: -1.6px; line-height: 1.4; }
+.walk-title h1 span { color: #91a37c; }
+.walk-description { margin: 12px 0 0; font-size: 11px; color: #929c84; }
+.walk-pet { position: absolute; z-index: 3; top: 0; left: 0; width: min(245px, 48vw, 46svh); aspect-ratio: 1; pointer-events: none; will-change: transform; }
+.walk-facing, .walk-motion, .walking-dog { display: block; width: 100%; height: 100%; overflow: visible; }
+.walk-motion { transform-origin: 50% 85%; will-change: transform; }
+.walk-shadow { position: absolute; left: 20%; bottom: 5%; width: 65%; height: 5%; border-radius: 50%; background: radial-gradient(ellipse, #8e9d7d26, #8e9d7d00 70%); filter: blur(3px); }
+.walk-target { position: absolute; z-index: 2; top: 0; left: 0; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border: 1px solid #c2cfb1; border-radius: 50%; opacity: 0; pointer-events: none; }
+.walk-target > span { width: 5px; height: 5px; border-radius: 50%; background: #a0b388; }
+[data-state="angry"] .walk-target { border-color: #e6b7a4; }
+[data-state="angry"] .walk-target > span { background: #ce9c85; }
+.walk-status { position: absolute; z-index: 4; bottom: 13%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 17px; border: 1px solid #e9eee1; border-radius: 24px; background: #fafcf6e6; color: #8c9a79; font-size: 10px; white-space: nowrap; pointer-events: none; }
+.walk-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #a1b78a; }
+[data-state="angry"] .walk-status { background: #fdf7f2e6; border-color: #f0dfd4; color: #b58b72; }
+[data-state="angry"] .walk-status-dot { background: #d3a087; }
+.walk-footer { position: absolute; z-index: 1; inset: auto 5% max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #9ca68e; font-size: 9px; pointer-events: none; }
+.walk-footer > span:first-child, .walk-footer > span:last-child { font-size: 7px; letter-spacing: 1.6px; }
+.walk-footer > span:nth-child(2) { display: flex; align-items: center; gap: 12px; }
+.walk-footer i { width: 1px; height: 10px; background: #e2e8d7; }
+@media (max-width: 900px) { .walk-footer > span:last-child { display: none; } }
+@media (max-width: 600px) {
+  .walk-header { inset-inline: 6%; font-size: 8px; }
+  .walk-header > span:first-child { font-size: 8px; }
+  .walk-header > span:first-child > span { margin-left: 9px; font-size: 6px; }
+  .walk-title { top: 23%; }
+  .walk-title > p:first-child { font-size: 6px; letter-spacing: 1.8px; }
+  .walk-title h1 { font-size: 29px; letter-spacing: -1.3px; }
+  .walk-description { font-size: 10px; line-height: 1.8; }
+  .walk-status { bottom: 13%; font-size: 9px; }
+  .walk-footer { inset-inline: 6%; justify-content: center; }
+  .walk-footer > span:first-child { display: none; }
+  .walk-footer > span:nth-child(2) { gap: 8px; font-size: 8px; }
+}
+@media (max-height: 530px) and (min-width: 601px) {
+  .walk-title { top: 39%; left: 6%; width: 35%; transform: none; text-align: left; }
+  .walk-title h1 { font-size: 25px; }
+  .walk-title > p:first-child { font-size: 6px; letter-spacing: 1.5px; }
+  .walk-description { font-size: 9px; }
+  .walk-status { left: 68%; bottom: 17%; font-size: 9px; }
+  .walk-footer { bottom: 15px; }
+}

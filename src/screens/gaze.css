@@ -1,0 +1,69 @@
+:root { color: #3f4c42; background: #fafbf8; color-scheme: light; }
+body { overflow: hidden; }
+.gaze-playground { position: relative; width: 100%; height: var(--viewport-height, 100vh); min-height: 360px; overflow: hidden; background: #fafbf8; touch-action: none; }
+.gaze-header { position: absolute; z-index: 2; top: max(89px, calc(env(safe-area-inset-top) + 75px)); inset-inline: 5%; display: flex; justify-content: space-between; align-items: center; color: #9ba18f; font-size: 9px; letter-spacing: .6px; pointer-events: none; }
+.gaze-header > span:first-child { color: #67765f; font-size: 9px; letter-spacing: 1.7px; font-weight: 600; }
+.gaze-header > span:first-child > span { margin-left: 17px; color: #a1a98e; font-size: 7px; font-weight: 400; }
+.gaze-title { position: absolute; z-index: 2; top: 17%; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; pointer-events: none; }
+.gaze-title > p:first-child { margin: 0 0 13px; color: #a2aa94; font-size: 8px; letter-spacing: 2.6px; }
+.gaze-title h1 { margin: 0; font-size: clamp(27px, 3.2vw, 38px); font-weight: 500; letter-spacing: -1.5px; line-height: 1.4; }
+.gaze-title h1 > span { color: #90a47e; }
+.gaze-description { margin: 10px 0 0; color: #98a18d; font-size: 11px; }
+.gaze-orb { --orb-size: min(420px, 78vw, 47svh); position: absolute; top: 53%; left: 50%; width: var(--orb-size); height: var(--orb-size); padding: 0; border: none; border-radius: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, #e765ad, #ffe632 50%, #00ace0); box-shadow: 0 15px 45px #849b8120; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.gaze-orb:focus-visible { outline: 2px solid #a4b992; outline-offset: 13px; }
+.orb-inner { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; perspective: 850px; }
+.orb-character { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform: scale(1.08); transform-origin: 50% 50%; will-change: transform; }
+.rainbow-character { display: block; width: 100%; height: 100%; overflow: visible; }
+.orb-sheen { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(ellipse at 24% 16%, #ffffff55, #fff0 43%), radial-gradient(circle at 44% 36%, transparent 49%, #1237552e 100%); pointer-events: none; }
+.orb-sheen::before { content: ''; position: absolute; top: 6%; left: 16%; width: 39%; height: 14%; border-radius: 50%; background: #ffffff69; transform: rotate(-31deg); filter: blur(7px); }
+.orb-edge { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #fff6; box-shadow: inset -7px -9px 18px #174c6a26, inset 2px 2px 4px #ffffffb3; pointer-events: none; }
+.orb-shadow { position: absolute; left: 50%; top: calc(53% + min(210px, 39vw, 23.5svh) + 22px); width: min(270px, 52vw); height: 17px; transform: translateX(-50%); background: radial-gradient(ellipse, #84977e2e, #84977e00 70%); filter: blur(5px); pointer-events: none; }
+.gaze-status { position: absolute; z-index: 2; left: 50%; top: calc(53% + min(210px, 39vw, 23.5svh) + 65px); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; color: #8e9a7e; font-size: 10px; white-space: nowrap; pointer-events: none; }
+.gaze-status > span:first-child { width: 5px; height: 5px; border-radius: 50%; background: #a4b88d; box-shadow: 0 0 0 3px #b8caa413; }
+[data-winking="left"] .gaze-status, [data-winking="right"] .gaze-status { color: #b18877; }
+.gaze-footer { position: absolute; z-index: 2; inset: auto 5% max(28px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 9px; color: #9ca48f; pointer-events: none; }
+.gaze-count { display: flex; align-items: baseline; gap: 8px; }
+.gaze-count strong { color: #738366; font-size: 21px; letter-spacing: 2px; font-variant-numeric: tabular-nums; font-weight: 400; }
+.gaze-hint { display: flex; align-items: center; gap: 10px; font-size: 10px; }
+.gaze-hint > span { font-size: 18px; color: #8e9d7f; }
+.gaze-hint i { width: 1px; height: 10px; background: #e0e5d7; }
+.gaze-footer-note { font-size: 7px; letter-spacing: 1.5px; }
+.look-point { position: absolute; z-index: 5; color: #c6a28f; font-size: 19px; line-height: 1; transform: translate(-50%, -50%); pointer-events: none; animation: look-point .85s ease-out both; }
+@keyframes look-point { 0% { opacity: 0; scale: .5; } 20% { opacity: 1; scale: 1.15; } 100% { opacity: 0; scale: 1; translate: 0 -27px; } }
+@media (max-width: 900px) { .gaze-footer-note { display: none; } }
+@media (max-width: 600px) {
+  .gaze-header { inset-inline: 6%; font-size: 8px; }
+  .gaze-header > span:first-child { font-size: 8px; }
+  .gaze-header > span:first-child > span { margin-left: 9px; font-size: 6px; }
+  .gaze-title { top: 21%; }
+  .gaze-title > p:first-child { font-size: 6px; letter-spacing: 1.8px; }
+  .gaze-title h1 { font-size: 29px; letter-spacing: -1.3px; }
+  .gaze-description { font-size: 10px; }
+  .gaze-orb { --orb-size: min(78vw, 40svh); top: 54%; }
+  .orb-shadow { top: calc(54% + min(39vw, 20svh) + 17px); }
+  .gaze-status { top: calc(54% + min(39vw, 20svh) + 52px); font-size: 9px; }
+  .gaze-footer { inset-inline: 6%; align-items: flex-end; }
+  .gaze-count { flex-direction: column; gap: 3px; font-size: 8px; }
+  .gaze-count strong { font-size: 20px; }
+  .gaze-hint { font-size: 9px; gap: 7px; }
+  .gaze-hint > span { display: none; }
+}
+@media (max-height: 550px) and (min-width: 601px) {
+  .gaze-title { top: 38%; left: 7%; width: 30%; transform: none; text-align: left; }
+  .gaze-title h1 { font-size: 25px; }
+  .gaze-title > p:first-child { font-size: 6px; letter-spacing: 1px; }
+  .gaze-orb { --orb-size: min(230px, 56svh); left: 66%; top: 51%; }
+  .orb-shadow { left: 66%; top: calc(51% + min(115px, 28svh) + 9px); }
+  .gaze-status { left: 66%; top: calc(51% + min(115px, 28svh) + 32px); font-size: 9px; }
+  .gaze-footer { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .look-point { animation: none; opacity: .6; } }
+@media (max-height: 650px) and (max-width: 600px) {
+  .gaze-title { top: 21%; }
+  .gaze-title > p:first-child { margin-bottom: 8px; }
+  .gaze-title h1 { font-size: 26px; }
+  .gaze-description { margin-top: 6px; }
+  .gaze-orb { top: 57%; }
+  .orb-shadow { top: calc(57% + min(39vw, 20svh) + 13px); }
+  .gaze-status { top: calc(57% + min(39vw, 20svh) + 37px); font-size: 8px; }
+}

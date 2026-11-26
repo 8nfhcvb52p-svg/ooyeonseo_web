@@ -1,0 +1,17 @@
+{
+  "modelCheck": "real image inference",
+  "mask": {
+    "width": 256,
+    "height": 320,
+    "foregroundCenter": 255,
+    "backgroundCorner": 0,
+    "forehead": 255
+  },
+  "mouth": {
+    "x": 0.49546384811401367,
+    "y": 0.26540035009384155,
+    "width": 0.12391871213912964,
+    "openness": 0.17731567841632617
+  },
+  "hands": 1
+}

@@ -1,0 +1,177 @@
+body[data-screen="playground"] { background: #f5faff; color: #21455e; }
+.park-page { max-width: 1600px; padding: 0 4%; margin: auto; }
+.park-header { display: flex; align-items: flex-end; justify-content: space-between; padding: 99px 0 25px; gap: 20px; }
+.park-eyebrow { margin: 0 0 13px; font-size: 8px; letter-spacing: 1.7px; color: #718b9e; }
+.park-eyebrow > span { margin-left: 18px; color: #b4ae9b; }
+.park-header h1 { display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 39px; letter-spacing: -1.9px; margin: 0; line-height: 1.2; }
+.park-flower { font-size: 35px; color: #ee2537; font-weight: 400; }
+.park-subtitle { color: #718b9e; font-size: 11px; margin: 13px 0 0; }
+.park-header-right { display: flex; align-items: center; gap: 18px; padding-bottom: 3px; }
+.park-connection { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #89927b; }
+.park-connection i { width: 6px; height: 6px; border-radius: 50%; background: #b6ab93; box-shadow: 0 0 0 4px #b6ab9315; }
+.park-connection[data-connected="true"] i { background: #13a858; box-shadow: 0 0 0 4px #13a85815; }
+.park-page button, .park-entry button, .park-invite button { font: inherit; cursor: pointer; }
+.park-share { display: flex; justify-content: space-between; align-items: center; gap: 26px; border: 1px solid #d5e5ef; background: #ffffff; border-radius: 8px; padding: 11px 15px; color: #087bce; font-size: 10px !important; }
+.park-share:hover { background: #e7f3ff; }
+.park-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 24px; }
+.park-world { position: relative; isolation: isolate; overflow: hidden; min-height: 625px; height: min(76svh, 840px); border: 1px solid #d5e5ef; border-radius: 21px; background: #e5f2fb; }
+#park-scene { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+#park-scene:active { cursor: grabbing; }
+#park-scene canvas { display: block; width: 100%; height: 100%; outline: none; }
+#park-scene canvas:focus-visible { outline: 2px solid #087bce; outline-offset: -4px; border-radius: 19px; }
+.park-world-top { position: absolute; top: 21px; left: 23px; right: 23px; display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none; }
+.park-location { display: flex; align-items: center; gap: 7px; font-size: 10px; color: #6d7d5b; }
+.park-location i { display: block; width: 6px; height: 6px; border-radius: 50%; border: 1px solid #8fa17b; }
+.park-weather { display: flex; align-items: center; gap: 7px; color: #eab600; font-size: 21px; }
+.park-weather > span { color: #89937a; font-size: 9px; }
+#park-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.park-map-label, .park-name { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+.park-map-label { font-size: 9px; color: #2b5873; background: #ffffffef; padding: 5px 10px; border: 1px solid #ffffffa0; border-radius: 15px; box-shadow: 0 3px 7px #68725708; }
+.park-map-label > span { color: #b3a98a; font-size: 7px; margin-right: 5px; }
+.park-name { padding: 4px 8px; border-radius: 7px; background: #ffffffef; color: #2b5873; font-size: 9px; box-shadow: 0 2px 5px #46553e10; }
+.park-name.is-me { color: #075b91; background: #ffffff; border: 1px solid #087bce; }
+.park-name.is-me::before { content: '나'; font-size: 7px; padding: 2px 3px; border-radius: 3px; margin-right: 4px; color: #ffffff; background: #087bce; }
+.park-camera { position: absolute; right: 19px; bottom: 23px; display: flex; flex-direction: column; gap: 6px; }
+.park-camera button { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid #d9ddc9; border-radius: 9px; background: #faf9efec; color: #7a886b; font: 21px system-ui; }
+.park-camera button:first-child { margin-bottom: 6px; }
+.park-camera button:hover { background: white; }
+.park-scene-hint { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; color: #8c967e; font-size: 8px; white-space: nowrap; pointer-events: none; }
+.park-scene-hint i { width: 1px; height: 9px; background: #c5cbb6; }
+.park-joystick { position: absolute; bottom: 28px; left: 23px; width: 100px; height: 100px; border-radius: 50%; border: 1px solid #ffffffd9; background: #ffffff99; box-shadow: 0 3px 15px #6674580d, inset 0 0 0 9px #ffffff20; touch-action: none; user-select: none; cursor: move; }
+.park-joystick-arrows { position: absolute; inset: 7px; text-align: center; font-size: 12px; line-height: 26px; color: #5980a0; }
+#park-stick { position: absolute; top: 29px; left: 29px; width: 40px; height: 40px; border: 1px solid #fbf9ef; border-radius: 50%; background: #087bcee6; box-shadow: 0 3px 8px #63744a26; pointer-events: none; }
+.park-ride-controls { position: absolute; right: 69px; bottom: 47px; padding: 14px; width: 226px; border-radius: 13px; background: #ffffffed; box-shadow: 0 3px 20px #52634214; border: 1px solid #fffdf6; }
+.park-ride-controls[hidden], .park-balance[hidden], .park-toast[hidden], .park-loading[hidden] { display: none; }
+.park-boarding { position: absolute; bottom: 43px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; max-width: calc(100% - 32px); padding: 12px 14px; border: 1px solid #d4e7f6; border-radius: 13px; background: #fffffff2; box-shadow: 0 5px 25px #164c7220; }
+.park-boarding[hidden] { display: none; }
+.park-boarding > div { display: flex; flex-direction: column; gap: 5px; white-space: nowrap; }
+.park-boarding strong { color: #21455e; font-size: 12px; font-weight: 500; }
+.park-boarding > div > span { color: #718b9e; font-size: 9px; }
+#park-board-nearby { display: flex; align-items: center; gap: 13px; min-height: 42px; padding: 10px 13px; border: 0; border-radius: 8px; background: #087bce; color: white; font-size: 12px; white-space: nowrap; }
+#park-board-nearby:hover { background: #0563aa; }
+#park-board-nearby:disabled { background: #b4c5d2; cursor: default; }
+#park-board-nearby kbd { padding: 4px 5px; border: 1px solid #ffffff60; border-radius: 4px; font: 8px system-ui; letter-spacing: .6px; }
+#park-riding-name { font-size: 12px; color: #21455e; }
+.park-ride-controls > div:last-of-type { display: flex; gap: 6px; margin-top: 11px; }
+.park-ride-controls button { border-radius: 7px; font-size: 10px; padding: 10px; border: 1px solid #dadcc5; background: #f7f4e7; color: #81886a; }
+#park-action { flex: 1; background: #087bce; border-color: #087bce; color: #ffffff; touch-action: none; user-select: none; }
+#park-action.is-active { background: #0563aa; transform: translateY(1px); }
+#park-action:disabled { opacity: .5; cursor: default; }
+.park-ride-controls small { display: block; font-size: 8px; color: #a49e87; margin-top: 9px; line-height: 1.5; }
+.park-balance { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.park-balance label { color: #a59775; font-size: 8px; }
+.park-balance meter { flex: 1; height: 8px; accent-color: #13a858; }
+.park-toast { position: absolute; top: 65px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 40px); width: max-content; background: #fff9edee; box-shadow: 0 4px 18px #59674714; border: 1px solid #fffcf3; color: #7f775c; padding: 12px 18px; border-radius: 10px; font-size: 11px; line-height: 1.7; text-align: center; }
+.park-loading { position: absolute; inset: 45% 10% auto; text-align: center; padding: 25px; font-size: 12px; color: #7f8b6a; background: #f7f6e9de; border-radius: 15px; line-height: 1.8; }
+.park-panel { background: #ffffff; border: 1px solid #d8e6f1; border-radius: 19px; padding: 22px 20px 18px; align-self: start; }
+.park-panel-top { display: flex; align-items: center; justify-content: space-between; color: #9d9b81; font-size: 7px; letter-spacing: 1px; }
+.park-panel-no { color: #b9b19a; font-size: 6px; }
+.park-presence { display: flex; align-items: center; gap: 11px; margin-top: 22px; }
+.park-presence-icon { font: 34px Georgia, serif; color: #90a17a; }
+.park-presence > div > span { color: #999d86; font-size: 9px; }
+.park-presence p { font-size: 13px; margin: 4px 0 0; color: #6b765a; }
+.park-presence strong { font-size: 24px; font-weight: 500; margin-right: 3px; }
+.park-live { margin-left: auto; padding: 5px 6px; border: 1px solid #cbe9d5; background: #e9f7ec; border-radius: 4px; font-size: 6px; color: #138246; letter-spacing: 1px; }
+.park-friends { display: flex; flex-wrap: wrap; gap: 5px; padding: 16px 0 21px; border-bottom: 1px solid #dce8f1; max-height: 106px; overflow: auto; }
+.park-friends > span { font-size: 9px; color: #a4a18c; }
+.park-friend { display: inline-flex; align-items: center; gap: 5px; padding: 4px 6px; background: #f1f0e5; border-radius: 5px; color: #83886e !important; font-size: 8px !important; }
+.park-friend i { width: 7px; height: 7px; border-radius: 50%; background: var(--outfit); }
+.park-section-title { display: flex; justify-content: space-between; align-items: center; margin: 21px 0 15px; }
+.park-section-title h2 { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: -.3px; }
+.park-section-title > span { font-size: 7px; color: #a5a18b; }
+.park-rides { display: flex; flex-direction: column; gap: 9px; }
+.park-ride-card { display: flex; align-items: center; gap: 12px; border: 1px solid #dce8f1; border-radius: 11px; padding: 12px 10px; transition: border-color .2s, background .2s; }
+.park-ride-card.is-near { border-color: var(--ride-color); background: color-mix(in srgb, var(--ride-color) 7%, white); }
+.park-ride-card.is-riding { border-color: var(--ride-color); background: color-mix(in srgb, var(--ride-color) 12%, white); }
+.park-ride-icon { display: grid; place-items: center; flex: 0 0 43px; height: 48px; border-radius: 9px; color: var(--ride-color); background: color-mix(in srgb, var(--ride-color) 10%, transparent); }
+.park-ride-icon svg { width: 34px; height: 34px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.park-ride-copy { flex: 1; min-width: 0; }
+.park-ride-copy > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.park-ride-copy h3 { margin: 0; font-size: 12px; font-weight: 500; color: #21455e; }
+.park-ride-copy > div > span { color: #aba58e; font-size: 8px; font-variant-numeric: tabular-nums; }
+.park-ride-copy p { font-size: 8px; color: #728c9f; margin: 5px 0 9px; }
+.park-ride-copy button { display: flex; justify-content: space-between; width: 100%; padding: 0; border: 0; background: none; font-size: 9px; color: #087bce; text-align: left; }
+.park-ride-copy button:disabled { color: #91a7b7; cursor: default; }
+.park-ride-copy button > span { font-size: 12px; }
+.park-guide { display: flex; gap: 10px; margin-top: 20px; padding-top: 17px; border-top: 1px solid #dce8f1; }
+.park-guide-icon { font-size: 21px; color: #b0b698; }
+.park-guide p { margin: 0; font-size: 8px; color: #718a9e; line-height: 2.1; }
+.park-guide strong { display: inline-block; margin-bottom: 6px; font-size: 9px; color: #899277; font-weight: 500; }
+.park-guide b { font-weight: 500; color: #88916f; }
+.park-guide kbd { padding: 2px 4px; border: 1px solid #e0dfce; border-radius: 3px; font: 7px system-ui; margin-right: 2px; }
+.park-footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; color: #a1a38c; font-size: 8px; }
+.park-footer > span:last-child { letter-spacing: 1.4px; font-size: 6px; }
+.park-entry, .park-invite { width: min(400px, calc(100vw - 36px)); border: 1px solid #fff9eb; border-radius: 23px; background: #ffffff; padding: 33px; box-shadow: 0 25px 90px #303c3a30; color: #68745a; }
+.dialog-fallback:not([open]) { display: none; }
+.dialog-fallback[open] { display: block; position: fixed; z-index: 101; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; max-height: calc(100% - 36px); overflow: auto; }
+.dialog-fallback-backdrop { position: fixed; z-index: 100; inset: 0; background: #334c3938; backdrop-filter: blur(6px); }
+.park-entry::backdrop, .park-invite::backdrop { background: #334c3938; backdrop-filter: blur(6px); }
+.park-entry form { display: flex; flex-direction: column; }
+.park-entry-flower { font-size: 48px; color: #ee2537; margin-bottom: 18px; line-height: 1; }
+.park-entry .park-eyebrow, .park-invite .park-eyebrow { font-size: 7px; }
+.park-entry h2, .park-invite h2 { font-size: 25px; font-weight: 500; letter-spacing: -1px; margin: 0; color: #21455e; }
+.park-entry h2 + p, .park-invite h2 + p { color: #9a9c86; font-size: 11px; line-height: 1.9; margin: 13px 0 25px; }
+.park-entry label, .park-invite label { display: block; font-size: 10px; margin-bottom: 9px; color: #899277; }
+.park-entry input, .park-invite input { width: 100%; padding: 13px 12px; border: 1px solid #dddcc9; background: #fffdf7; border-radius: 8px; font-family: inherit; font-size: 16px; color: #68775b; outline: none; }
+.park-entry input::placeholder { color: #b8b5a3; font-size: 11px; }
+.park-entry input:focus, .park-invite input:focus { border-color: #94a579; box-shadow: 0 0 0 3px #94a57915; }
+.park-entry button, #park-copy { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; border: 1px solid #087bce; border-radius: 8px; padding: 13px 15px; background: #087bce; color: #ffffff; font-size: 11px; }
+.park-entry button:hover, #park-copy:hover { background: #0563aa; }
+.park-entry button:disabled { opacity: .6; cursor: wait; }
+.park-entry small, .park-invite small { display: block; font-size: 8px; color: #aaa68e; line-height: 1.9; margin-top: 17px; text-align: center; }
+.park-entry-error { display: block; color: #ad7960; font-size: 10px; line-height: 1.7; margin-top: 7px; }
+.park-invite { position: relative; }
+.park-dialog-close { position: absolute; right: 14px; top: 10px; border: 0; background: none; color: #a3a68c; font: 25px system-ui !important; }
+.park-invite input { font-size: 11px; }
+.park-page button:focus-visible, .park-entry button:focus-visible, .park-invite button:focus-visible { outline: 2px solid #7f946a; outline-offset: 3px; }
+@media (min-width: 1600px) { .park-layout { grid-template-columns: minmax(0, 1fr) 310px; } .park-panel { padding: 25px; } }
+@media (max-width: 1100px) { .park-page { padding-inline: 3%; } .park-layout { gap: 15px; grid-template-columns: minmax(0, 1fr) 260px; } .park-panel { padding: 19px 15px; } .park-weather > span { display: none; } .park-ride-controls { width: 190px; } .park-scene-hint { display: none; } }
+@media (max-width: 760px) {
+  .park-page { padding-inline: 4%; }
+  .park-header { padding-top: 86px; padding-bottom: 21px; }
+  .park-header h1 { font-size: 32px; }
+  .park-header .park-eyebrow { font-size: 6px; letter-spacing: 1px; }
+  .park-eyebrow > span { margin-left: 6px; }
+  .park-flower { font-size: 28px; }
+  .park-subtitle { font-size: 10px; margin-top: 10px; }
+  .park-header-right { flex-direction: column; align-items: flex-end; gap: 12px; }
+  .park-connection { font-size: 8px; }
+  .park-share { padding: 8px 10px; font-size: 9px !important; gap: 12px; }
+  .park-layout { display: flex; flex-direction: column; gap: 15px; }
+  .park-world { width: 100%; min-height: 460px; height: 65svh; max-height: 640px; border-radius: 15px; }
+  .park-world-top { top: 16px; left: 17px; right: 17px; }
+  .park-location { font-size: 8px; }
+  .park-joystick { left: 16px; bottom: 20px; width: 92px; height: 92px; }
+  #park-stick { top: 25px; left: 25px; }
+  .park-joystick-arrows { inset: 4px; }
+  .park-camera { right: 12px; bottom: 19px; }
+  .park-camera button { width: 30px; height: 30px; }
+  .park-ride-controls { right: 51px; bottom: 26px; width: min(190px, calc(100% - 164px)); padding: 11px; }
+  #park-riding-name { font-size: 10px; }
+  .park-ride-controls button { font-size: 9px; padding: 9px 8px; }
+  .park-ride-controls small { font-size: 7px; }
+  .park-boarding { bottom: 133px; gap: 13px; padding: 10px 12px; }
+  .park-toast { top: 52px; font-size: 10px; }
+  .park-panel { width: 100%; padding: 21px; }
+  .park-panel-top { font-size: 7px; }
+  .park-presence { margin-top: 16px; }
+  .park-friends { padding-bottom: 16px; }
+  .park-section-title { margin-top: 19px; }
+  .park-rides { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .park-ride-card { gap: 8px; padding: 12px 8px; }
+  .park-ride-icon { flex-basis: 30px; height: 42px; }
+  .park-ride-icon svg { width: 27px; }
+  .park-ride-copy h3 { font-size: 11px; }
+  .park-ride-copy p { font-size: 7px; }
+  .park-ride-copy button { font-size: 8px; }
+  .park-guide { margin-top: 17px; }
+  .park-guide p { font-size: 9px; }
+  .park-footer { font-size: 7px; }
+  .park-footer > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .park-ride-card { transition: none; } }
+
+body[data-screen="playground"] .screen-nav { background: #ffffffed; border-color: #dce9f4; }
+body[data-screen="playground"] .screen-nav a[aria-current="page"] { background: #087bce; color: white; }
+.park-ride-card[data-ride="spinner"] .park-ride-icon { color: #8b6900; background: #fff0a3; }
+@media (min-width: 761px) { .park-panel { max-height: max(625px, min(76svh, 840px)); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #b6d5ea transparent; } }

@@ -1,0 +1,33 @@
+{
+  "version": "Java Edition 1.21.1",
+  "manifest": "https://piston-meta.mojang.com/v1/packages/ff7ef54488da4a711f3c8a781a9f79105bbe801a/1.21.1.json",
+  "clientUrl": "https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar",
+  "clientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "files": [
+    "textures/item/diamond_sword.png",
+    "models/item/diamond_sword.json",
+    "models/item/handheld.json",
+    "models/item/generated.json",
+    "textures/gui/sprites/hud/hotbar.png",
+    "textures/gui/sprites/hud/hotbar_selection.png",
+    "textures/gui/sprites/hud/heart/full.png",
+    "textures/gui/sprites/hud/heart/container.png",
+    "textures/gui/sprites/hud/armor_full.png",
+    "textures/gui/sprites/hud/food_full.png",
+    "textures/gui/sprites/hud/food_empty.png",
+    "textures/gui/sprites/hud/crosshair.png",
+    "textures/gui/sprites/hud/experience_bar_background.png",
+    "textures/gui/sprites/hud/experience_bar_progress.png",
+    "textures/font/ascii.png",
+    "textures/block/destroy_stage_0.png",
+    "textures/block/destroy_stage_1.png",
+    "textures/block/destroy_stage_2.png",
+    "textures/block/destroy_stage_3.png",
+    "textures/block/destroy_stage_4.png",
+    "textures/block/destroy_stage_5.png",
+    "textures/block/destroy_stage_6.png",
+    "textures/block/destroy_stage_7.png",
+    "textures/block/destroy_stage_8.png",
+    "textures/block/destroy_stage_9.png"
+  ]
+}

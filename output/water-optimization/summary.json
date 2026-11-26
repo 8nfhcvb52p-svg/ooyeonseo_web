@@ -1,0 +1,31 @@
+{
+  "physics": {
+    "stepMs": {
+      "before": 0.3194476383333328,
+      "after": 0.262791666666667,
+      "reductionPercent": 17.735605109575804
+    },
+    "tenFingersMs": {
+      "before": 0.10052513666666679,
+      "after": 0.02198069333333327,
+      "reductionPercent": 78.13413235515463
+    },
+    "idleStepMs": {
+      "before": 0.31915187500000003,
+      "after": 0.0000445133333338769,
+      "reductionPercent": 99.98605261732087
+    }
+  },
+  "visual": {
+    "cases": 16,
+    "maxChannelDifference": 1,
+    "differentChannels": 464,
+    "totalChannels": 41351584,
+    "maxHeightDifference": 0
+  },
+  "graphicsJavaScript": {
+    "beforeApproximateBytes": 606140,
+    "afterBytes": 23838,
+    "afterGzipBytes": 8731
+  }
+}

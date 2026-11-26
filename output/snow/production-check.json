@@ -1,0 +1,38 @@
+{
+  "production": "passed",
+  "assets": [
+    [
+      200,
+      "/assets/snow-vision-worker-CHJIsJO2.js"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.js"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.wasm"
+    ],
+    [
+      200,
+      "/mediapipe/hand_landmarker.task"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.wasm"
+    ],
+    [
+      200,
+      "/mediapipe/selfie_segmenter_landscape.tflite"
+    ],
+    [
+      200,
+      "/mediapipe/wasm/vision_wasm_module_internal.wasm"
+    ],
+    [
+      200,
+      "/mediapipe/face_landmarker.task"
+    ]
+  ],
+  "errors": []
+}

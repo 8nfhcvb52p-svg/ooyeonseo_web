@@ -1,0 +1,50 @@
+:root { color: #35443e; background: #fff; color-scheme: light; }
+body { overflow: hidden; }
+.stick-playground { position: relative; width: 100%; height: var(--viewport-height, 100vh); min-height: 360px; overflow: hidden; background: #fff; }
+.stick-header { position: absolute; z-index: 2; top: max(89px, calc(env(safe-area-inset-top) + 75px)); inset-inline: 5%; display: flex; justify-content: space-between; align-items: center; color: #879080; font-size: 9px; letter-spacing: 1.3px; pointer-events: none; }
+.stick-header > span:first-child { color: #51604e; font-size: 9px; font-weight: 600; letter-spacing: 1.7px; }
+.stick-edition { margin-left: 17px; font-size: 7px; font-weight: 400; color: #9da592; }
+.stick-title { position: absolute; z-index: 2; top: 18%; left: 50%; transform: translateX(-50%); width: 90%; text-align: center; pointer-events: none; }
+.stick-title > p:first-child { margin: 0 0 16px; font-size: 8px; letter-spacing: 2.7px; color: #9ca491; }
+.stick-title h1 { margin: 0; font-size: clamp(27px, 3.4vw, 39px); font-weight: 500; letter-spacing: -1.8px; line-height: 1.4; }
+.stick-title h1 > span { color: #8a9b77; }
+.stick-subtitle { margin: 13px 0 0; color: #8d9685; font-size: 12px; letter-spacing: .1px; }
+#stick-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+#stick-canvas:active { cursor: grabbing; }
+#stick-canvas:focus-visible { outline: 1px dashed #acb99d; outline-offset: -8px; }
+.stick-status { position: absolute; z-index: 2; bottom: 16%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; border: 1px solid #e9ede4; padding: 10px 16px; border-radius: 25px; background: #f8faf5; color: #849276; font-size: 10px; white-space: nowrap; pointer-events: none; }
+.stick-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #a3b38d; }
+[data-state="falling"] .stick-status, [data-state="resting"] .stick-status { border-color: #f3e5db; background: #fdf8f3; color: #b88d70; }
+[data-state="falling"] .stick-status-dot, [data-state="resting"] .stick-status-dot { background: #d4a383; }
+.stick-footer { position: absolute; z-index: 2; inset: auto 5% max(29px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #98a08f; font-size: 9px; pointer-events: none; }
+.stick-total { display: flex; align-items: baseline; gap: 8px; }
+.stick-total strong { font-size: 21px; letter-spacing: 2px; font-variant-numeric: tabular-nums; color: #64765b; font-weight: 400; }
+.stick-hint { display: flex; align-items: center; gap: 10px; font-size: 10px; }
+.stick-hint > span { color: #849674; font-size: 18px; }
+.stick-hint i { width: 1px; height: 10px; background: #e2e7db; }
+.stick-footer-note { letter-spacing: 1.5px; font-size: 7px; }
+@media (max-width: 900px) { .stick-footer-note { display: none; } }
+@media (max-width: 600px) {
+  .stick-header { inset-inline: 6%; font-size: 8px; }
+  .stick-header > span:first-child { font-size: 8px; }
+  .stick-edition { margin-left: 9px; font-size: 6px; }
+  .stick-title { top: 23%; }
+  .stick-title h1 { font-size: 28px; letter-spacing: -1.3px; }
+  .stick-title > p:first-child { font-size: 6px; letter-spacing: 2px; }
+  .stick-subtitle { font-size: 10px; margin-top: 10px; }
+  .stick-footer { inset-inline: 6%; align-items: flex-end; }
+  .stick-total { flex-direction: column; gap: 3px; font-size: 8px; }
+  .stick-total strong { font-size: 20px; }
+  .stick-hint { max-width: 230px; flex-wrap: wrap; justify-content: flex-end; gap: 7px; font-size: 9px; }
+  .stick-hint > span, .stick-hint i { display: none; }
+  .stick-status { bottom: 15%; font-size: 9px; }
+}
+@media (max-height: 530px) and (min-width: 601px) {
+  .stick-header { top: 80px; }
+  .stick-title { top: 35%; left: 6%; width: 32%; transform: none; text-align: left; }
+  .stick-title h1 { font-size: 25px; }
+  .stick-title > p:first-child { font-size: 6px; letter-spacing: 1.5px; }
+  .stick-subtitle { font-size: 10px; }
+  .stick-status { bottom: 15%; left: 64%; }
+  .stick-footer { bottom: 15px; }
+}
