@@ -5,6 +5,39 @@ React나 Vue 없이 TypeScript, Canvas, CSS, Web Audio API, Three.js, MediaPipe�
 
 전체 구조와 파일별 역할, 카메라·서버 처리, 확장 지침은 [PROJECT_GUIDE.md](PROJECT_GUIDE.md)에 정리했습니다.
 
+## GitHub Pages 배포
+
+현재 저장소의 배포 주소는 `https://8nfhcvb52p-svg.github.io/ooyeonseo_web/`입니다.
+`.github/workflows/deploy-pages.yml`이 `main`에 push할 때마다 Node.js 24에서 `npm ci`와 `npm run build`를 실행하고, 성공한 `dist/`를 GitHub Pages에 배포합니다. Actions 탭에서 수동 실행도 가능합니다.
+
+### GitHub에서 한 번 설정하기
+
+1. 저장소의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택합니다. 워크플로 파일이 이미 있으므로 GitHub에서 다른 배포 템플릿을 추가할 필요는 없습니다.
+2. 저장소의 Actions가 비활성화되어 있다면 **Settings → Actions → General**에서 GitHub Actions 사용을 허용합니다. 조직 정책으로 액션을 제한하는 경우 워크플로에 사용된 공식 `actions/*` 액션을 허용해야 합니다.
+3. 변경 파일을 커밋하고 `main`에 push합니다. **Actions → Deploy to GitHub Pages**에서 빌드와 배포 결과를 확인합니다. 설정 전에 push해서 실패했다면 설정 후 **Run workflow**로 `main`을 선택해 다시 실행합니다.
+4. 배포가 성공하면 위 주소로 접속합니다. 이후에는 `main`에 push할 때마다 자동으로 갱신됩니다.
+
+별도 토큰이나 Secrets는 필요하지 않습니다. 배포에 필요한 `pages: write`와 `id-token: write`는 워크플로에 지정되어 있습니다. GitHub Free에서는 공개 저장소를 사용하며, 비공개 저장소의 Pages 사용은 해당 GitHub 요금제를 확인하세요.
+
+### 경로와 로컬 확인
+
+Vite의 `base`는 환경 변수 `PAGES_BASE_PATH`를 사용하고, 기본값은 `/`입니다. 배포 시에는 `actions/configure-pages`가 알려 주는 경로를 사용하므로 현재 저장소에서는 `/ooyeonseo_web/`가 적용됩니다. 저장소 이름이 바뀌거나 사용자 사이트·사용자 지정 도메인을 사용해도 배포 경로를 자동으로 반영합니다.
+화면 이동은 기존의 쿼리 문자열(`?screen=claw` 등)을 사용하므로 별도 SPA 리다이렉트나 `404.html`은 필요하지 않습니다. 카메라 모델·WASM·Minecraft 리소스도 `BASE_URL`을 따라가며, WASM은 `prebuild`에서 자동 준비합니다.
+
+GitHub Pages와 같은 하위 경로로 빌드하고 미리 보려면 다음 명령을 실행합니다.
+
+```sh
+npm ci
+PAGES_BASE_PATH=/ooyeonseo_web/ npm run build
+PAGES_BASE_PATH=/ooyeonseo_web/ npm run preview
+```
+
+미리보기 주소는 `http://localhost:4173/ooyeonseo_web/`입니다. 일반 로컬 개발은 `npm run dev`, 루트 경로 빌드는 `npm run build`를 그대로 사용합니다. `dist/`와 `node_modules/`는 Git에 올리지 않습니다.
+
+GitHub Pages는 정적 파일만 제공합니다. **09 · 놀이터의 실시간 멀티플레이는 Pages만으로 동작하지 않으며**, 기존 `npm run dev` 또는 `npm run preview` 서버가 필요합니다. 다른 정적 체험과 브라우저 내 카메라 처리는 배포 파일에 포함됩니다. 기존 서버의 압축 파일 선택 미들웨어도 Pages에서는 실행되지 않으며, 원본 리소스가 제공됩니다.
+
+설정 참고: [Vite의 GitHub Pages 배포 안내](https://vite.dev/guide/static-deploy.html#github-pages), [GitHub의 배포 소스 설정 안내](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+
 ## 화면 선택
 
 첫 화면에서 원하는 체험의 들어가기 버튼을 선택합니다.
